@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Traffic Sign Recognition</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #00416A, #E4E5E6);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            width: 450px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: #00416A;
+            font-weight: 600;
+        }
+
+        .upload-box {
+            border: 2px dashed #00416A;
+            padding: 20px;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        .btn {
+            padding: 12px 20px;
+            background: #00416A;
+            color: white;
+            border: none;
+            width: 100%;
+            font-size: 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #022f4a;
+        }
+
+        #preview {
+            margin-top: 20px;
+            display: none;
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        .result {
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: 600;
+            color: #00416A;
+        }
+    </style>
+
+    <script>
+        function previewImage(event) {
+            let img = document.getElementById("preview");
+            img.src = URL.createObjectURL(event.target.files[0]);
+            img.style.display = "block";
+        }
+    </script>
+
+</head>
+<body>
+
+    <div class="container">
+        <h2>🚦 Traffic Sign Recognition</h2>
+
+        <form action="/predict" method="POST" enctype="multipart/form-data">
+
+            <label class="upload-box">
+                <strong>Click to Upload Traffic Sign</strong>
+                <input type="file" name="image" onchange="previewImage(event)" required>
+            </label>
+
+            <img id="preview">
+
+            <button class="btn">Predict Traffic Sign</button>
+
+        </form>
+
+        {% if prediction %}
+        <div class="result">
+            Predicted Sign: <span>{{ prediction }}</span>
+        </div>
+        {% endif %}
+    </div>
+
+</body>
+</html>
